@@ -1,20 +1,6 @@
 mqtt:
   enabled: false
 
-detectors:
-  ov:
-    type: openvino
-    device: CPU
-model:
-  width: 300
-  height: 300
-  input_tensor: nhwc
-  input_pixel_format: bgr
-  path: /openvino-model/ssdlite_mobilenet_v2.xml
-  labelmap_path: /openvino-model/coco_91cl_bkgr.txt
-
-  input_dtype: int
-  model_type: ssd
 cameras:     # No cameras defined, UI wizard should be used
   street_-_sofia:
     enabled: true
@@ -256,3 +242,16 @@ telemetry:
 notifications:
   email: mbelianov@gmail.com
   enabled: false
+detectors:
+  coral:
+    type: edgetpu
+    device: usb
+model:
+  path: /edgetpu_model.tflite
+  labelmap_path: /labelmap.txt
+  width: 320
+  height: 320
+  input_tensor: nhwc
+  input_pixel_format: rgb
+  input_dtype: int
+  model_type: ssd
